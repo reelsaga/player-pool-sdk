@@ -3,11 +3,12 @@
   <groupId>in.reelsaga</groupId>
   <artifactId>player-pool-sdk</artifactId>
   <versioning>
-    <latest>0.1.0-alpha.4</latest>
-    <release>0.1.0-alpha.4</release>
+    <latest>0.1.0-alpha.5</latest>
+    <release>0.1.0-alpha.5</release>
     <versions>
       <version>0.1.0-alpha.4</version>
+      <version>0.1.0-alpha.5</version>
     </versions>
-    <lastUpdated>20261223102649</lastUpdated>
+    <lastUpdated>20261223111957</lastUpdated>
   </versioning>
 </metadata>

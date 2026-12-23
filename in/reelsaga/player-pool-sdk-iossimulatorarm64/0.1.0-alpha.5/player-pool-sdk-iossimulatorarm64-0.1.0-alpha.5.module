@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../player-pool-sdk/0.1.0-alpha.5/player-pool-sdk-0.1.0-alpha.5.module",
+    "group": "in.reelsaga",
+    "module": "player-pool-sdk",
+    "version": "0.1.0-alpha.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-iosSimulatorArm64Main-0.1.0-alpha.5.klib",
+          "url": "player-pool-sdk-iossimulatorarm64-0.1.0-alpha.5.klib",
+          "size": 49333,
+          "sha512": "e501e3565bd4499dd378511f48cda3d8083a741a41e32a16d90353b87f6cfaa0f8ac64ec5f64af89a46fbd23ecabd55d95c4a113c46fb0d9ff2f14d2ef36df84",
+          "sha256": "13d84b0d4e666b2d7f6e4ca4fdf84c02dfd431e714c0d518f42ab45a914d140c",
+          "sha1": "dc6683d6cd54afe6c885e909ba92614f5f976e3a",
+          "md5": "976f9eaf0c4015a598f1149fb0b7c6d9"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "sdk-iossimulatorarm64-0.1.0-alpha.5-sources.jar",
+          "url": "player-pool-sdk-iossimulatorarm64-0.1.0-alpha.5-sources.jar",
+          "size": 7833,
+          "sha512": "0ebffc3f02001ed8e50eb469b852103aeebc4a2f187ce973649caf4de3eac9ab2ac1638ec38875c0b2a1e86a4d2ed1c0d5977216907d39012cf2c04a09d63b8c",
+          "sha256": "09fa87689cef5e2a816cf28f7b48e2b4920932adf706aece977df0c2e03c90ea",
+          "sha1": "48c0cb3f3df5c46133c5aff24d879817953e41b7",
+          "md5": "5442fa0f975950a4aafb8e4a3ce8f9f6"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-iossimulatorarm64-0.1.0-alpha.5-metadata.jar",
+          "url": "player-pool-sdk-iossimulatorarm64-0.1.0-alpha.5-metadata.jar",
+          "size": 3092,
+          "sha512": "41ddc66b177a3052b02aaef5c64d027c2a772e8c68d9df4c9ae4984104ea617b65abeb271c6843d45de0529a841074c0850832febb78816122774420e2cc9e07",
+          "sha256": "4791f6979c401e923c6bd568b8de79054a350db9e9b152df1155277bda775096",
+          "sha1": "0108b21e9272cb59b0d6e1c16bef76b7d821bb7b",
+          "md5": "c4b7cb40ea6d9e860f7f4fdaf73b66cd"
+        }
+      ]
+    }
+  ]
+}

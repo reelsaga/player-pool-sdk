@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../player-pool-sdk/0.1.0-alpha.5/player-pool-sdk-0.1.0-alpha.5.module",
+    "group": "in.reelsaga",
+    "module": "player-pool-sdk",
+    "version": "0.1.0-alpha.5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-iosArm64Main-0.1.0-alpha.5.klib",
+          "url": "player-pool-sdk-iosarm64-0.1.0-alpha.5.klib",
+          "size": 49268,
+          "sha512": "f2eafd36e2d29b7eb33df1a73dacb7fcd527a971eec48ad39c0b3495fda839944c8758d3b96718236eb2caa1a6d5c6820b37cc45b12e7172bd70cef53e76442c",
+          "sha256": "5ad0777f64c55be1a89050e1d13c0fc2054cccc2ad457509827c62459f33f543",
+          "sha1": "acb2190ce9a963c7e330d70e0bbbd057a49b43cc",
+          "md5": "d2d73c63585260743abf4b7805d89277"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "sdk-iosarm64-0.1.0-alpha.5-sources.jar",
+          "url": "player-pool-sdk-iosarm64-0.1.0-alpha.5-sources.jar",
+          "size": 7833,
+          "sha512": "0ebffc3f02001ed8e50eb469b852103aeebc4a2f187ce973649caf4de3eac9ab2ac1638ec38875c0b2a1e86a4d2ed1c0d5977216907d39012cf2c04a09d63b8c",
+          "sha256": "09fa87689cef5e2a816cf28f7b48e2b4920932adf706aece977df0c2e03c90ea",
+          "sha1": "48c0cb3f3df5c46133c5aff24d879817953e41b7",
+          "md5": "5442fa0f975950a4aafb8e4a3ce8f9f6"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-iosarm64-0.1.0-alpha.5-metadata.jar",
+          "url": "player-pool-sdk-iosarm64-0.1.0-alpha.5-metadata.jar",
+          "size": 3092,
+          "sha512": "41ddc66b177a3052b02aaef5c64d027c2a772e8c68d9df4c9ae4984104ea617b65abeb271c6843d45de0529a841074c0850832febb78816122774420e2cc9e07",
+          "sha256": "4791f6979c401e923c6bd568b8de79054a350db9e9b152df1155277bda775096",
+          "sha1": "0108b21e9272cb59b0d6e1c16bef76b7d821bb7b",
+          "md5": "c4b7cb40ea6d9e860f7f4fdaf73b66cd"
+        }
+      ]
+    }
+  ]
+}
