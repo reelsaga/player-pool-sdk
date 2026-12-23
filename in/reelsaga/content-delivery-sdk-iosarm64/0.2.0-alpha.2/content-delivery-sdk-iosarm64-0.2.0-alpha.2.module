@@ -1,0 +1,172 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../content-delivery-sdk/0.2.0-alpha.2/content-delivery-sdk-0.2.0-alpha.2.module",
+    "group": "in.reelsaga",
+    "module": "content-delivery-sdk",
+    "version": "0.2.0-alpha.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-darwin",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "com.squareup.okio",
+          "module": "okio",
+          "version": {
+            "requires": "3.17.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-iosArm64Main-0.2.0-alpha.2.klib",
+          "url": "content-delivery-sdk-iosarm64-0.2.0-alpha.2.klib",
+          "size": 187692,
+          "sha512": "f0a8fbd4111ea00cc7549312d7267daa8ec0a2d9911fd3bfd64927c13481d84f46ffd536597b13ae602d3caea688996f138cd6ede2e3cee56519ae1cf0cfc202",
+          "sha256": "da5e7b5d1d5a5760c149168f0087a9915c240965fd378df81676940c97d8e663",
+          "sha1": "4f8f7bc8f37696a371dc8bbdfea49832bdf17d61",
+          "md5": "12da06e3e105912e6d054248d83bdac8"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "sdk-iosarm64-0.2.0-alpha.2-sources.jar",
+          "url": "content-delivery-sdk-iosarm64-0.2.0-alpha.2-sources.jar",
+          "size": 20398,
+          "sha512": "95e74679f9a29de63e00a6d83190f60a8221999fd761ba0f9a5b692e42436d4be7a567a22ffb5c63a65faec0a06d7fbcd7ec6e75e96442cb09f65def52080ec5",
+          "sha256": "5f56c27423341b286707a98cea2d5eb12d49c72b8e184791b4ecb64b92a198ea",
+          "sha1": "1e35d562cd03fe8d76888005f5b6c0bbd4cabb2b",
+          "md5": "8a4e8ab0b14834408f9f61329e2076f8"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-darwin",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "com.squareup.okio",
+          "module": "okio",
+          "version": {
+            "requires": "3.17.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-iosarm64-0.2.0-alpha.2-metadata.jar",
+          "url": "content-delivery-sdk-iosarm64-0.2.0-alpha.2-metadata.jar",
+          "size": 4689,
+          "sha512": "fe536e61a71ff2635e3e56f5820f0967714ce8c13cbf454332ea9225708c02a86d996f88980cdb52ecf534b1c05f8497bbe58c834bb08868adc8af4b6202759e",
+          "sha256": "26a9d9ffbbda913a958d14dd65e94a863d5ac688942c1dfd8f8047ed40ae03b7",
+          "sha1": "dad26267e4d9ffd8b1747a607b7e363ac04c5312",
+          "md5": "048b8a53ffff2751d1557b15ae0f8d1a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../player-pool-sdk/0.1.0-alpha.4/player-pool-sdk-0.1.0-alpha.4.module",
+    "group": "in.reelsaga",
+    "module": "player-pool-sdk",
+    "version": "0.1.0-alpha.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.media3",
+          "module": "media3-exoplayer",
+          "version": {
+            "requires": "1.10.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk.aar",
+          "url": "player-pool-sdk-android-0.1.0-alpha.4.aar",
+          "size": 83948,
+          "sha512": "654ee5bbb7a16ffce3ebe4e8688e5af862f4a42e5eacd720a6d7128aa24d636be79d2f9d3947390c9479e1a73645de5f832f922bf3f7111243472a8d4827f2bb",
+          "sha256": "9be266f9ec8247e8c14c707c95bfbb1e760973b70f186c236f2333b8d7bfb9a8",
+          "sha1": "ca27f368725e29777f32e03b97416de6738c36d4",
+          "md5": "76186b045fd00a77e7383e11d408c38d"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.media3",
+          "module": "media3-exoplayer",
+          "version": {
+            "requires": "1.10.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "in.reelsaga",
+          "module": "content-delivery-webrtc-android",
+          "version": {
+            "requires": "0.2.0-alpha.2"
+          }
+        },
+        {
+          "group": "in.reelsaga",
+          "module": "content-delivery-media3",
+          "version": {
+            "requires": "0.2.0-alpha.2"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-okhttp",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-exoplayer-hls",
+          "version": {
+            "requires": "1.10.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk.aar",
+          "url": "player-pool-sdk-android-0.1.0-alpha.4.aar",
+          "size": 83948,
+          "sha512": "654ee5bbb7a16ffce3ebe4e8688e5af862f4a42e5eacd720a6d7128aa24d636be79d2f9d3947390c9479e1a73645de5f832f922bf3f7111243472a8d4827f2bb",
+          "sha256": "9be266f9ec8247e8c14c707c95bfbb1e760973b70f186c236f2333b8d7bfb9a8",
+          "sha1": "ca27f368725e29777f32e03b97416de6738c36d4",
+          "md5": "76186b045fd00a77e7383e11d408c38d"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "sdk-android-0.1.0-alpha.4-sources.jar",
+          "url": "player-pool-sdk-android-0.1.0-alpha.4-sources.jar",
+          "size": 15498,
+          "sha512": "cbcbd43cb78247e3b9fc4864569b6a1206d06855f74a5e01b4b77dd624e7fb29e40be5988efedfc07f2a5d87f2a06c7ba724da1e3a0c88d189a746c47040b229",
+          "sha256": "601cfb0d9c759c58eda51fc40c12657d8d69ef36ecdf1ab166c41a96efec8b40",
+          "sha1": "fca8edc135b36c8f7f10f8a6408b27488c36edae",
+          "md5": "9079ab5cf44b3298a85867edb3dfae92"
+        }
+      ]
+    }
+  ]
+}

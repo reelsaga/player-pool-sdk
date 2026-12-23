@@ -1,0 +1,117 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "in.reelsaga",
+    "module": "content-delivery-webrtc-android",
+    "version": "0.2.0-alpha.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "in.reelsaga",
+          "module": "content-delivery-sdk",
+          "version": {
+            "requires": "0.2.0-alpha.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "content-delivery-webrtc-android-0.2.0-alpha.2.aar",
+          "url": "content-delivery-webrtc-android-0.2.0-alpha.2.aar",
+          "size": 17480,
+          "sha512": "0c8ef79b4feec65c81fbdd37a6bc96f79218fb78e1d08eb86803863e56897db0a01f8b5d801b468fa32ef9336287a0702d5af31d4198d701a3a97b4811a57698",
+          "sha256": "5a05f68206009cd657420ea5715a01d9692030c41dfb5fd80cb82cb043bbe476",
+          "sha1": "40bcd57604e6a668892b895cc1859fc5b4d735df",
+          "md5": "8caeb880c45c42a1312610923b4f3217"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "io.github.webrtc-sdk",
+          "module": "android-prefixed-stripped",
+          "version": {
+            "requires": "150.7871.10"
+          }
+        },
+        {
+          "group": "in.reelsaga",
+          "module": "content-delivery-sdk",
+          "version": {
+            "requires": "0.2.0-alpha.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "content-delivery-webrtc-android-0.2.0-alpha.2.aar",
+          "url": "content-delivery-webrtc-android-0.2.0-alpha.2.aar",
+          "size": 17480,
+          "sha512": "0c8ef79b4feec65c81fbdd37a6bc96f79218fb78e1d08eb86803863e56897db0a01f8b5d801b468fa32ef9336287a0702d5af31d4198d701a3a97b4811a57698",
+          "sha256": "5a05f68206009cd657420ea5715a01d9692030c41dfb5fd80cb82cb043bbe476",
+          "sha1": "40bcd57604e6a668892b895cc1859fc5b4d735df",
+          "md5": "8caeb880c45c42a1312610923b4f3217"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "content-delivery-webrtc-android-0.2.0-alpha.2-sources.jar",
+          "url": "content-delivery-webrtc-android-0.2.0-alpha.2-sources.jar",
+          "size": 3115,
+          "sha512": "b3a768497825d765c322167cdbac35d54840cb8fa30da4ae52fc3631b5f204c1ef27d6683e257a83d66055dce9258bd12f8dbf009c0fb709a015541c2777ae07",
+          "sha256": "c6fa8e26aef95167dbde9d3357c0f48ab373fc63ab83abed0b3c83c4de91128b",
+          "sha1": "de147c08a4c12761fabc179fa3e89c758761628d",
+          "md5": "bcb1a4e1c37968188880c6fd24c0c43c"
+        }
+      ]
+    }
+  ]
+}

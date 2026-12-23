@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../content-delivery-sdk/0.2.0-alpha.2/content-delivery-sdk-0.2.0-alpha.2.module",
+    "group": "in.reelsaga",
+    "module": "content-delivery-sdk",
+    "version": "0.2.0-alpha.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk.aar",
+          "url": "content-delivery-sdk-android-0.2.0-alpha.2.aar",
+          "size": 224078,
+          "sha512": "79d42431c08385eebec14a53faba0af79377c85d436f3602cba0886d2efdc3eb3223fa63a2efebcf7a49dc099b75ff5bf0f7d0e349127dc806f0a543b6c481d8",
+          "sha256": "09f1f60d767b136f8ce19a2ba9ee968ae17c4d3743acf93f4b542631199d079f",
+          "sha1": "5d85be941d7af64c5410171c547dc588231dafdb",
+          "md5": "187eb1f8fcd73cdd878e4f30a65dfd6f"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-okhttp",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "com.squareup.okio",
+          "module": "okio",
+          "version": {
+            "requires": "3.17.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk.aar",
+          "url": "content-delivery-sdk-android-0.2.0-alpha.2.aar",
+          "size": 224078,
+          "sha512": "79d42431c08385eebec14a53faba0af79377c85d436f3602cba0886d2efdc3eb3223fa63a2efebcf7a49dc099b75ff5bf0f7d0e349127dc806f0a543b6c481d8",
+          "sha256": "09f1f60d767b136f8ce19a2ba9ee968ae17c4d3743acf93f4b542631199d079f",
+          "sha1": "5d85be941d7af64c5410171c547dc588231dafdb",
+          "md5": "187eb1f8fcd73cdd878e4f30a65dfd6f"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "sdk-android-0.2.0-alpha.2-sources.jar",
+          "url": "content-delivery-sdk-android-0.2.0-alpha.2-sources.jar",
+          "size": 17708,
+          "sha512": "8f55c293f39de05c8cfff0db1659b46f1ac8271c7c2d6c8261bca41d8c54faf872da06f8faead7dd869abb8d09425cad79a1fce19c38736e0bb0e202bbb245df",
+          "sha256": "48c09b45a5f1035df7839000c71977044d67e23b907d03956aeb4cc04c43ffae",
+          "sha1": "f387a59c6c2742906440fcd58228177d50dd891a",
+          "md5": "81a05d5411d1eaa6de4fb69f1e18387a"
+        }
+      ]
+    }
+  ]
+}
