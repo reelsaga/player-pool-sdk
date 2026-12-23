@@ -23,7 +23,7 @@ Declare one Gradle dependency in the module that owns playback. For KMP, add it 
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("in.reelsaga:player-pool-sdk:0.1.0-alpha.4")
+            implementation("in.reelsaga:player-pool-sdk:0.1.0-alpha.5")
         }
     }
 }
@@ -95,7 +95,7 @@ Pass `configurePlayer` to preserve host settings such as audio focus, decoder fa
 
 ### Delivery policy inside the SDK
 
-Applications hand the pool playable items with authorized URLs. The Android factory accepts optional `AndroidPeerDelivery` configuration for real HTTPS playback. The SDK requests the trusted catalog, manages its short-lived peer grant, sets up WebRTC, and verifies received segments. Unavailable or ineligible peer delivery uses the host's existing Media3 source. The standard factory plays through the authorized origin when peer delivery is disabled.
+Applications hand the pool playable items with authorized URLs. The Android factory accepts optional `AndroidPeerDelivery` configuration for HTTPS playback. The SDK requests the trusted catalog, manages its short-lived peer grant, sets up WebRTC, and verifies received segments. A publisher grant and explicit upload consent let the selected session seed its verified cache through `AndroidPeerSeeding`. Unavailable or ineligible peer delivery uses the host's existing Media3 source. The standard factory plays through the authorized origin when peer delivery is disabled.
 
 See [Internet peer playback](docs/INTERNET_PEER_PLAYBACK.md) for the catalog contract, shared content libraries, configuration, and validation. Internet peer playback requires a publisher's peer services before rollout.
 

@@ -54,6 +54,9 @@ internal class InternetPeerGrant(
     val signalingToken: String,
     val ice: RtcIceConfiguration,
     val originCostPerGiB: Double,
+    val peerTimeoutMillis: Long,
+    val allowDownloads: Boolean,
+    val allowSeeding: Boolean,
 )
 
 internal fun parsePeerGrant(json: JSONObject, playlistUrl: String, now: Long): InternetPeerGrant {
@@ -82,6 +85,11 @@ internal fun parsePeerGrant(json: JSONObject, playlistUrl: String, now: Long): I
     )
     val originCost = json.getDouble("originCostPerGiB")
     require(originCost.isFinite() && originCost > 0)
+    val peerTimeoutMillis = if (json.has("peerTimeoutMillis")) json.getLong("peerTimeoutMillis") else 2_000L
+    require(peerTimeoutMillis in 25..5_000)
+    val allowDownloads = !json.has("allowDownloads") || json.getBoolean("allowDownloads")
+    val allowSeeding = json.has("allowSeeding") && json.getBoolean("allowSeeding")
+    require(allowDownloads || allowSeeding)
 
     val identity = json.getJSONObject("identity")
     val entries = json.getJSONArray("segments")
@@ -107,7 +115,7 @@ internal fun parsePeerGrant(json: JSONObject, playlistUrl: String, now: Long): I
     }
     return InternetPeerGrant(
         ContentDescriptor(routes), routes.map { it.segment }.toSet(), expiry,
-        signalingOrigin, signalingToken, iceConfig, originCost,
+        signalingOrigin, signalingToken, iceConfig, originCost, peerTimeoutMillis, allowDownloads, allowSeeding,
     )
 }
 

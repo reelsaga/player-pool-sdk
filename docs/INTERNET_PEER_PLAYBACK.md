@@ -22,7 +22,13 @@ val pool = createAndroidPlayerPool(
 )
 ```
 
-Use `INTERNET` in the host manifest. The SDK merges `ACCESS_NETWORK_STATE` and checks for validated, unmetered network access before contacting the catalog. The callbacks can run on a background thread. An anonymous public library can omit `authorizationToken`. Leave peer delivery disabled until a publisher endpoint and consent flow are available. Android starts catalog loading during selected playback, so startup and warmed items can use the existing source while the catalog loads. This Android path receives peer segments. The iOS pool continues to use AVPlayer with the host's authorized source.
+Use `INTERNET` in the host manifest. The SDK merges `ACCESS_NETWORK_STATE` and checks for validated network access and consent before contacting the catalog. An anonymous public library can omit `authorizationToken`. Leave peer delivery disabled until a publisher endpoint and consent flow are available. Android starts catalog loading during selected playback, so startup and warmed items can use the existing source while the catalog loads. Android peer downloads require an unmetered connection. The iOS pool continues to use AVPlayer with the host's authorized source.
+
+### Android seeding
+
+Provide `AndroidPeerSeeding` as `AndroidPeerDelivery.seeding` and supply current user consent through `hasUploadConsent`. Player Pool can offer only approved segments that it has already loaded and verified during playback. The publisher must return a seeding grant and give the signaling token permission to advertise and serve the approved segment keys. Selection, pause, grant expiry and consent changes govern the active seed session. Callbacks can run on a background thread. `onUploadedBytes` reports cumulative transmitted bytes for the active grant.
+
+Seeding defaults to unmetered networks. To allow cellular uploads, request separate user consent through `hasMeteredUploadConsent` and choose a bounded `maxSessionUploadBytes`. Download permissions use the actual unmetered network check. Playback callers continue to supply the same authorized video URL.
 
 ## Publisher catalog contract
 
@@ -37,5 +43,7 @@ Configure a fixed HTTPS endpoint. The SDK sends `POST` with `{"version":1,"playl
 | `signalingOrigin`, `signalingToken` | HTTPS origin for the Content Delivery `/v2/rtc` protocol and an expiring device credential scoped to the approved segment keys. |
 | `ice` | `urls` with an explicit TURN endpoint, short-lived `username` and `credential`, and `estimatedRelayCostPerGiB`. |
 | `originCostPerGiB` | Publisher's positive origin delivery estimate. The delivery engine admits a relayed connection when its estimated cost is below the origin estimate. |
+| `peerTimeoutMillis` | Optional peer attempt cap from 25 to 5,000 ms, defaulting to 2,000 ms. The SDK also limits the attempt to the remaining playback buffer after reserving time for the authorized origin. |
+| `allowDownloads`, `allowSeeding` | Grant roles. Peer downloads default to `true`. Seeding defaults to `false` and requires a scoped upload token plus the host's upload consent. A seed grant can set `allowDownloads` to `false` and load its seed bytes through the authorized origin. |
 
 A publisher needs a seed on a separate internet connection for an internet playback check. Authorize the seed for the same rendition, record its upload and the receiver's verified byte count, and confirm playback reaches the corresponding segment. Record whether ICE selected a direct route or TURN. Run the origin-only baseline with the same video and keep local, internet, and physical-device results distinct.

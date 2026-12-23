@@ -61,7 +61,7 @@ internal class AndroidInternetDelivery(
         }
 
         fun play(player: ExoPlayer) {
-            if (attempt != null || !consented()) return
+            if (attempt != null || !(downloadConsent() || uploadConsent())) return
             val token = try { config.authorizationToken() } catch (_: Exception) { return }
             if (token != null && !isBearerToken(token)) return
             val current = Attempt(token)
@@ -77,6 +77,7 @@ internal class AndroidInternetDelivery(
                     // Native WebRTC can be unavailable on a device architecture.
                 } finally {
                     current.session = null
+                    current.granted = null
                 }
             }
         }
@@ -90,22 +91,33 @@ internal class AndroidInternetDelivery(
 
         private inner class Attempt(private val token: String?) {
             @Volatile var session: DeliverySession? = null
-            @Volatile private var expiresAtMillis = 0L
+            @Volatile var granted: InternetPeerGrant? = null
             var job: Job? = null
 
-            fun activeSession(): DeliverySession? = session?.takeIf {
-                System.currentTimeMillis() < expiresAtMillis && authorized() && unmetered()
+            fun activeSession(): DeliverySession? {
+                val grant = granted ?: return null
+                val access = networkAccess()
+                return session?.takeIf {
+                    System.currentTimeMillis() < grant.expiresAtMillis && authorized() &&
+                        ((grant.allowDownloads && mayDownload(access)) || (grant.allowSeeding && mayUpload(access)))
+                }
             }
 
-            private fun authorized(): Boolean = attempt === this && consented() &&
+            private fun authorized(): Boolean = attempt === this && (downloadConsent() || uploadConsent()) &&
                 runCatching { config.authorizationToken() == token }.getOrDefault(false)
 
+            private fun networkAllowed(): Boolean = networkAccess().let { access ->
+                mayDownload(access) || mayUpload(access)
+            }
+
             suspend fun run(player: ExoPlayer) {
-                while (authorized() && !unmetered()) delay(500)
+                while (authorized() && !networkAllowed()) delay(500)
                 if (!authorized()) return
                 val grant = catalog.load(item, token) ?: return
                 if (!authorized() || System.currentTimeMillis() >= grant.expiresAtMillis) return
-                expiresAtMillis = grant.expiresAtMillis
+                val access = networkAccess()
+                if (!(grant.allowDownloads && mayDownload(access)) && !(grant.allowSeeding && mayUpload(access))) return
+                granted = grant
                 val driver = AndroidRtcDriver(context)
                 try {
                     val transport = WebRtcPeerTransport(grant.signalingOrigin, { grant.signalingToken }, driver, grant.ice)
@@ -123,18 +135,27 @@ internal class AndroidInternetDelivery(
                 val expiry = grant.expiresAtMillis
                 AndroidPoolDelivery(
                     authorization = { segment, action ->
-                        if (action == TransferAction.DOWNLOAD && segment in grant.segments &&
-                            authorized() && unmetered() && System.currentTimeMillis() < expiry
-                        ) Entitlement(expiry, peersAllowed = true) else null
+                        val access = networkAccess()
+                        val download = grant.allowDownloads && mayDownload(access)
+                        val upload = grant.allowSeeding && mayUpload(access)
+                        if (segment !in grant.segments || !authorized() || System.currentTimeMillis() >= expiry) {
+                            null
+                        } else when (action) {
+                            TransferAction.DOWNLOAD -> if (download || upload) Entitlement(expiry, download) else null
+                            TransferAction.UPLOAD -> if (upload) Entitlement(expiry, peersAllowed = true) else null
+                        }
                     },
                     descriptor = grant.descriptor,
                     approvedPlaylists = setOf(item.url),
                     configuration = Configuration(
                         DeliveryPolicy(
-                            peerDownloads = true,
+                            peerDownloads = grant.allowDownloads,
+                            peerUploads = grant.allowSeeding && config.seeding != null,
                             allowedNamespaces = grant.segments.map { it.identity.namespace }.toSet(),
-                            peerTimeoutMillis = 2_000,
+                            peerTimeoutMillis = grant.peerTimeoutMillis,
                             originEstimatedCostPerGiB = grant.originCostPerGiB,
+                            sessionUploadBytes = config.seeding?.maxSessionUploadBytes ?: 0,
+                            uploadBytesPerSecond = 4 * 1024 * 1024,
                         ),
                         expiry,
                     ),
@@ -148,13 +169,19 @@ internal class AndroidInternetDelivery(
                             }
                         }
                     },
-                    playbackContext = { playbackContext(player, expiry) },
+                    playbackContext = { playbackContext(player, grant) },
                 ).use { delivery ->
                     val grantedSession = checkNotNull(delivery.sessionFor(item.url))
+                    var reportedUploadBytes = 0L
                     try {
                         while (authorized() && System.currentTimeMillis() < expiry) {
                             withContext(Dispatchers.Main.immediate) { delivery.play(item) }
                             session = grantedSession
+                            val uploaded = delivery.metrics().uploadBytes
+                            if (uploaded > reportedUploadBytes) {
+                                reportedUploadBytes = uploaded
+                                runCatching { config.seeding?.onUploadedBytes?.invoke(uploaded) }
+                            }
                             delay(250)
                         }
                     } finally {
@@ -165,30 +192,51 @@ internal class AndroidInternetDelivery(
         }
     }
 
-    private fun consented(): Boolean = runCatching { config.hasDownloadConsent() }.getOrDefault(false)
+    private fun downloadConsent(): Boolean = runCatching { config.hasDownloadConsent() }.getOrDefault(false)
 
-    private fun unmetered(): Boolean = try {
-        val manager = network
-        val capabilities = manager?.getNetworkCapabilities(manager.activeNetwork)
-        capabilities?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true &&
-            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
-    } catch (_: SecurityException) {
-        false
+    private fun uploadConsent(): Boolean = runCatching { config.seeding?.hasUploadConsent?.invoke() == true }
+        .getOrDefault(false)
+
+    private fun mayDownload(access: NetworkAccess): Boolean = access == NetworkAccess.UNMETERED && downloadConsent()
+
+    private fun mayUpload(access: NetworkAccess): Boolean = uploadConsent() && when (access) {
+        NetworkAccess.UNAVAILABLE -> false
+        NetworkAccess.UNMETERED -> true
+        NetworkAccess.METERED -> runCatching { config.seeding?.hasMeteredUploadConsent?.invoke() == true }
+            .getOrDefault(false)
     }
 
-    private fun playbackContext(player: ExoPlayer, deadline: Long): PlaybackContext {
+    private enum class NetworkAccess { UNAVAILABLE, UNMETERED, METERED }
+
+    private fun networkAccess(): NetworkAccess = try {
+        val manager = network
+        val capabilities = manager?.getNetworkCapabilities(manager.activeNetwork)
+        when {
+            capabilities?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) != true -> NetworkAccess.UNAVAILABLE
+            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) -> NetworkAccess.UNMETERED
+            else -> NetworkAccess.METERED
+        }
+    } catch (_: SecurityException) {
+        NetworkAccess.UNAVAILABLE
+    }
+
+    private fun playbackContext(player: ExoPlayer, grant: InternetPeerGrant): PlaybackContext {
         val memory = ActivityManager.MemoryInfo()
         activity?.getMemoryInfo(memory)
+        val access = networkAccess()
+        val seed = grant.allowSeeding && mayUpload(access)
         return PlaybackContext(
             foreground = true,
-            unmetered = unmetered(),
+            // The core network gate is shared. Peer download authorization still checks the actual network.
+            unmetered = access == NetworkAccess.UNMETERED || seed,
+            uploadConsent = seed,
             batteryPercent = battery?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1,
             thermallyConstrained = Build.VERSION.SDK_INT >= 29 &&
                 (power?.currentThermalStatus ?: PowerManager.THERMAL_STATUS_NONE) >= PowerManager.THERMAL_STATUS_SEVERE,
             lowMemory = activity == null || activity.isLowRamDevice || memory.lowMemory,
             bufferedMillis = player.totalBufferedDuration.coerceAtLeast(0),
             estimatedBitsPerSecond = bandwidth.bitrateEstimate,
-            deadlineMillis = deadline,
+            deadlineMillis = grant.expiresAtMillis,
         )
     }
 }

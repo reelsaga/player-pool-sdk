@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "in.reelsaga"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 
 kotlin {
     explicitApi()

@@ -28,6 +28,30 @@ class InternetPeerCatalogTest {
     }
 
     @Test
+    fun acceptsABoundedPublisherPeerTimeout() {
+        val payload = catalog(reelPlaylist, reelSegment)
+        assertEquals(2_000L, parsePeerGrant(payload, reelPlaylist, now).peerTimeoutMillis)
+        payload.put("peerTimeoutMillis", 5_000)
+        assertEquals(5_000L, parsePeerGrant(payload, reelPlaylist, now).peerTimeoutMillis)
+        payload.put("peerTimeoutMillis", 5_001)
+        assertThrows(IllegalArgumentException::class.java) { parsePeerGrant(payload, reelPlaylist, now) }
+    }
+
+    @Test
+    fun seedPermissionIsExplicitAndIndependentOfPeerDownloads() {
+        val payload = catalog(reelPlaylist, reelSegment)
+        val receive = parsePeerGrant(payload, reelPlaylist, now)
+        assertEquals(true, receive.allowDownloads)
+        assertEquals(false, receive.allowSeeding)
+        payload.put("allowDownloads", false)
+        assertThrows(IllegalArgumentException::class.java) { parsePeerGrant(payload, reelPlaylist, now) }
+        payload.put("allowSeeding", true)
+        val seed = parsePeerGrant(payload, reelPlaylist, now)
+        assertEquals(false, seed.allowDownloads)
+        assertEquals(true, seed.allowSeeding)
+    }
+
+    @Test
     fun rejectsWrongPlaylistExpiredGrantCleartextAndMissingTurn() {
         assertThrows(IllegalArgumentException::class.java) {
             parsePeerGrant(catalog(reelPlaylist, reelSegment), moviPlaylist, now)
